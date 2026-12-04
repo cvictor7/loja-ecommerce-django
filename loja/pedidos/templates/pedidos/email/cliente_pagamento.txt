@@ -1,0 +1,5 @@
+Obrigada, {{ pedido.nome.split.0 }}! O pagamento do pedido {{ pedido.codigo }} foi confirmado.
+Agora a gente separa e embala, e avisa quando sair para entrega.
+
+{% include "pedidos/email/_itens.txt" %}
+Acompanhar: {{ link_pedido }}

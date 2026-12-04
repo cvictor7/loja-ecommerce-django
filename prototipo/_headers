@@ -1,0 +1,10 @@
+/config.js
+  Cache-Control: no-cache
+/produtos.js
+  Cache-Control: no-cache
+/site.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=86400

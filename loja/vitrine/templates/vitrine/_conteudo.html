@@ -1,0 +1,31 @@
+{% comment %}
+Conteúdo gerado no servidor: é o que o Google e as prévias de link leem.
+Quando o JavaScript carrega, ele redesenha a página com o mesmo visual e assume a navegação.
+{% endcomment %}
+{% if seo.produto %}{% with p=seo.produto %}
+<article class="prod">
+  <div class="prod-fotos{% if p.imgs|length > 1 %} varias{% endif %}">{% for img in p.imgs %}<img src="{{ img }}" alt="{{ p.nome }}{% if not forloop.first %}, foto {{ forloop.counter }}{% endif %}"{% if not forloop.first %} loading="lazy"{% endif %}>{% endfor %}</div>
+  <div class="prod-info">
+    <p class="trilha"><a href="/">início</a> / <a href="/c/{{ p.cat }}">{{ p.cat_nome }}</a></p>
+    <h1>{{ p.nome }}</h1>
+    <p class="preco preco-g">{{ p.preco_fmt }}</p>
+    {% if not p.disp %}<p class="esgotado">esgotado no momento</p>{% endif %}
+    {% if p.vars|length > 1 %}<p>{% for v in p.vars %}{{ v.nome }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    {% if p.material %}<p>{{ p.material }}</p>{% endif %}
+    {% if p.desc %}<p>{{ p.desc|linebreaksbr }}</p>{% endif %}
+  </div>
+</article>
+{% endwith %}{% elif seo.categoria %}
+<section class="cat">
+  <p class="trilha"><a href="/">início</a> / {{ seo.categoria }}</p>
+  <h1 class="cat-tit">{{ seo.categoria }}</h1>
+  <div class="grade">{% for p in seo.lista %}<a class="item" href="/p/{{ p.id }}"><span class="item-foto"><img src="{{ p.imgs.0 }}" alt="{{ p.nome }}" loading="lazy"></span><span class="item-nome">{{ p.nome }}</span><span class="item-preco">{{ p.preco_fmt }}</span></a>{% endfor %}</div>
+</section>
+{% else %}
+<section class="cat">
+  <h1 class="cat-tit">Loja Demo</h1>
+  <p class="cat-info">{{ dados.config.bio }}</p>
+  <nav class="capa-cats" aria-label="Categorias">{% for c in categorias %}<a href="/c/{{ c.slug }}">{{ c.nome }}</a>{% endfor %}</nav>
+  <div class="grade">{% for p in seo.lista %}<a class="item" href="/p/{{ p.id }}"><span class="item-foto"><img src="{{ p.imgs.0 }}" alt="{{ p.nome }}" loading="lazy"></span><span class="item-nome">{{ p.nome }}</span><span class="item-preco">{{ p.preco_fmt }}</span></a>{% endfor %}</div>
+</section>
+{% endif %}

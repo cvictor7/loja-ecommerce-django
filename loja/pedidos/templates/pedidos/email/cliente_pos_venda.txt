@@ -1,0 +1,7 @@
+Oi, {{ pedido.nome.split.0 }}! Faz alguns dias que suas peças chegaram. Esperamos que você esteja amando.
+
+Se puder, manda uma foto usando e marca @{{ config.instagram }} no Instagram.
+{% if cupom %}
+Para a próxima: cupom {{ cupom.codigo }}{% if cupom.fim %}, até {{ cupom.fim|date:"d/m" }}{% endif %}.
+{% endif %}
+Novidades: {{ site }}

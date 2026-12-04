@@ -1,0 +1,7 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">saiu para entrega</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>{{ pedido.nome.split.0 }}, seu pedido saiu! Entrega: {{ pedido.entrega_nome }}{% if pedido.entrega_prazo %} ({{ pedido.entrega_prazo }}){% endif %}.</p>
+{% if pedido.codigo_rastreio %}<p>Código de rastreio: <strong>{{ pedido.codigo_rastreio }}</strong></p>{% endif %}
+{% include "pedidos/email/_botao.html" with href=link_pedido texto="Acompanhar o pedido" %}
+{% endblock %}

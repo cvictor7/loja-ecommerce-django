@@ -1,0 +1,106 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido {{ pedido.codigo }} · Loja Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FEFCF2">
+<link rel="icon" href="{% static 'marca/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'vitrine/style.css' %}">
+<style>
+  .acomp { max-width: 560px; margin: 0 auto; padding: 28px var(--lado) 0; }
+  .acomp .codigo { font-weight: 300; font-size: 30px; letter-spacing: .12em; }
+  .etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 22px 0 8px; }
+  .etapas li { list-style: none; font-size: 12px; text-align: center; color: var(--tinta-2); padding-top: 10px; border-top: 3px solid var(--linha); }
+  .etapas li.feita { color: var(--tinta); border-color: var(--ouro); }
+  .acomp .bt { width: 100%; margin-top: 10px; }
+  .situacao { margin: 18px 0; padding: 14px 16px; background: var(--creme-2); }
+  .situacao.ok { background: #E4F2E7; }
+  .situacao.ruim { background: #F8E3E1; }
+</style>
+</head>
+<body>
+<header class="topo"><a class="voltar" href="/" aria-label="Voltar para a loja" style="justify-self:start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>loja</span></a><a class="marca" href="/" aria-label="Loja Demo, voltar para a loja"><img src="{% static 'marca/logo-loja.svg' %}" alt="Loja Demo" width="110" height="18"></a><span></span></header>
+
+<main class="acomp">
+  <p class="nota">seu pedido</p>
+  <h1 class="codigo">{{ pedido.codigo }}</h1>
+
+  {% with s=pedido.status %}
+  <ol class="etapas" aria-label="Andamento do pedido">
+    <li class="feita">feito</li>
+    <li class="{% if s == 'pago' or s == 'enviado' or s == 'entregue' %}feita{% endif %}">pago</li>
+    <li class="{% if s == 'enviado' or s == 'entregue' %}feita{% endif %}">enviado</li>
+    <li class="{% if s == 'entregue' %}feita{% endif %}">entregue</li>
+  </ol>
+
+  {% if s == 'aguardando' %}
+    <div class="situacao{% if erro_pagamento %} ruim{% endif %}">
+      {% if erro_pagamento %}
+        <p>Não conseguimos abrir o pagamento agora. Tente de novo em instantes ou finalize pelo WhatsApp.</p>
+      {% else %}
+        <p>Aguardando pagamento.{% if pedido.reserva_ate %} As peças estão separadas até {{ pedido.reserva_ate|date:"l, H:i"|lower }}.{% endif %}</p>
+      {% endif %}
+    </div>
+    {% if pode_pagar %}<a class="bt bt-cheio" href="{% url 'pagamentos:pagar' pedido.chave %}">Pagar agora</a>{% endif %}
+    <a class="bt {% if pode_pagar %}bt-linha{% else %}bt-cheio{% endif %}" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{% if pode_pagar %}Prefiro combinar no WhatsApp{% else %}Enviar pedido no WhatsApp{% endif %}</a>
+  {% elif s == 'pago' %}
+    <div class="situacao ok"><p><strong>Pagamento confirmado.</strong> Agora a gente separa e embala. Avisamos pelo WhatsApp quando sair para entrega.</p></div>
+  {% elif s == 'enviado' %}
+    <div class="situacao ok"><p><strong>Saiu para entrega.</strong>{% if pedido.codigo_rastreio %} Código de rastreio: {{ pedido.codigo_rastreio }}.{% endif %}</p></div>
+  {% elif s == 'entregue' %}
+    <div class="situacao ok"><p><strong>Entregue.</strong> Obrigada pela compra!</p></div>
+  {% else %}
+    <div class="situacao ruim"><p>Este pedido foi cancelado. Se já pagou, fale com a gente no WhatsApp.</p></div>
+    <a class="bt bt-linha" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  {% endif %}
+  {% endwith %}
+
+  <div class="sac-bloco">
+    <h2 class="sub">Itens</h2>
+    <ul class="linhas">
+      {% for i in pedido.itens.all %}<li class="linha" style="grid-template-columns:1fr auto"><span>{{ i.quantidade }}× {{ i.produto_nome }}{% if i.variacao_nome != "Único" %} · {{ i.variacao_nome|lower }}{% endif %}</span><span>R$ {{ i.total|floatformat:"2g" }}</span></li>{% endfor %}
+    </ul>
+    <div class="total">
+      <p><span>Entrega · {{ pedido.entrega_nome }}</span><span>{% if pedido.entrega_a_combinar %}a combinar{% elif pedido.frete %}R$ {{ pedido.frete|floatformat:"2g" }}{% else %}grátis{% endif %}</span></p>
+      {% if pedido.embalagem_presente %}<p><span>Embalagem de presente</span><span>{% if pedido.presente_a_combinar %}a combinar{% else %}R$ {{ pedido.valor_presente|floatformat:"2g" }}{% endif %}</span></p>{% endif %}
+      {% if pedido.desconto %}<p><span>Cupom {{ pedido.cupom_codigo }}</span><span>− R$ {{ pedido.desconto|floatformat:"2g" }}</span></p>{% endif %}
+      <p class="total-g"><span>Total</span><span>R$ {{ pedido.total|floatformat:"2g" }}</span></p>
+    </div>
+  </div>
+  <p class="nota">Guarde este link para acompanhar o pedido.</p>
+  <p><a class="ver" href="/">voltar para a loja</a></p>
+</main>
+{{ medicao|json_script:"medicao" }}{{ compra|json_script:"compra" }}
+<script src="{% static 'vitrine/medicao.js' %}"></script>
+<script>
+  (function () {
+    var cfg = JSON.parse(document.getElementById("medicao").textContent), c = JSON.parse(document.getElementById("compra").textContent);
+    LOJA_MEDIR.iniciar(cfg);
+    LOJA_MEDIR.evento("PageView");
+    var chave = "lojademo-compra-" + c.codigo;
+    try {
+      if (c.pago && !localStorage.getItem(chave)) {
+        LOJA_MEDIR.evento("Purchase", { ids: c.ids, valor: c.valor, qtd: c.ids.length, idEvento: c.codigo });
+        localStorage.setItem(chave, "1");
+      }
+    } catch (e) {}
+  })();
+</script>
+{% if pedido.status == 'aguardando' and pode_pagar %}
+<script>
+  // Voltou do pagamento e ainda está pendente: confere de novo por 2 minutos (Pix costuma confirmar em segundos).
+  (function () {
+    var tentativas = 0;
+    var t = setInterval(function () {
+      if (++tentativas > 24) return clearInterval(t);
+      fetch("/api/pedidos/{{ pedido.chave }}/").then(function (r) { return r.json(); }).then(function (j) {
+        if (j.status !== "aguardando") { clearInterval(t); location.reload(); }
+      }).catch(function () {});
+    }, 5000);
+  })();
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:16px 0;border-top:1px solid rgba(41,39,32,.14);font-size:14px">
+{% for i in pedido.itens.all %}<tr><td style="padding:8px 0;border-bottom:1px solid rgba(41,39,32,.14)">{{ i.quantidade }}× {{ i.produto_nome }}{% if i.variacao_nome != "Único" %} · {{ i.variacao_nome|lower }}{% endif %}</td><td align="right" style="padding:8px 0;border-bottom:1px solid rgba(41,39,32,.14);white-space:nowrap">R$ {{ i.total|floatformat:"2g" }}</td></tr>{% endfor %}
+<tr><td style="padding:8px 0">Entrega · {{ pedido.entrega_nome }}</td><td align="right" style="padding:8px 0">{% if pedido.entrega_a_combinar %}a combinar{% elif pedido.frete %}R$ {{ pedido.frete|floatformat:"2g" }}{% else %}grátis{% endif %}</td></tr>
+{% if pedido.embalagem_presente %}<tr><td style="padding:4px 0">Embalagem de presente</td><td align="right">{% if pedido.presente_a_combinar %}a combinar{% else %}R$ {{ pedido.valor_presente|floatformat:"2g" }}{% endif %}</td></tr>{% endif %}
+{% if pedido.desconto %}<tr><td style="padding:4px 0">Desconto{% if pedido.cupom_codigo %} ({{ pedido.cupom_codigo }}){% endif %}</td><td align="right">− R$ {{ pedido.desconto|floatformat:"2g" }}</td></tr>{% endif %}
+<tr><td style="padding:10px 0;font-weight:600;font-size:16px">Total</td><td align="right" style="padding:10px 0;font-weight:600;font-size:16px">R$ {{ pedido.total|floatformat:"2g" }}</td></tr>
+</table>

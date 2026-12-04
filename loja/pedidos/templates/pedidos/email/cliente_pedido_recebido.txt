@@ -1,0 +1,7 @@
+Oi, {{ pedido.nome.split.0 }}! Recebemos seu pedido {{ pedido.codigo }}.
+As peças estão separadas até {{ pedido.reserva_ate|date:"d/m, H:i" }}.
+
+{% include "pedidos/email/_itens.txt" %}
+Ver e pagar: {{ link_pedido }}
+
+Dúvidas? Responda este e-mail ou chame no WhatsApp ({{ config.atendimento_texto }}).

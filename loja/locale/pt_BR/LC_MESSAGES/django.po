@@ -1,0 +1,183 @@
+#
+msgid ""
+msgstr ""
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+msgid "Add row"
+msgstr "Adicionar linha"
+
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "Depois de criar o acesso, você poderá editar mais opções."
+
+msgid "All applications"
+msgstr "Todas as seções"
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
+
+msgid "Available shortcuts"
+msgstr "Atalhos disponíveis"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Changelist shortcuts"
+msgstr "Atalhos da lista"
+
+msgid "Click to cancel"
+msgstr "Toque para cancelar"
+
+msgid "Click to download"
+msgstr "Toque para baixar"
+
+msgid "Command tool shortcuts"
+msgstr "Atalhos da busca"
+
+msgid "Create new record"
+msgstr "Criar novo"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "Dataset not found. No action performed."
+msgstr "Dados não encontrados. Nada foi feito."
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date from"
+msgstr "Data inicial"
+
+msgid "Date to"
+msgstr "Data final"
+
+msgid "False"
+msgstr "Não"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "From"
+msgstr "De"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Global shortcuts"
+msgstr "Atalhos gerais"
+
+msgid "Go back"
+msgstr "Voltar"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+msgid "Next"
+msgstr "Próximo"
+
+msgid "No data"
+msgstr "Sem dados"
+
+msgid "No results found"
+msgstr "Nada encontrado"
+
+msgid "Nothing matched your search"
+msgstr "Nada corresponde à sua busca"
+
+msgid "Open command tool"
+msgstr "Abrir busca"
+
+msgid "Open selection"
+msgstr "Abrir selecionado"
+
+msgid "Open selection in new tab"
+msgstr "Abrir selecionado em nova aba"
+
+msgid "Open shortcuts list"
+msgstr "Ver atalhos"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Recent searches"
+msgstr "Buscas recentes"
+
+msgid "Record picture"
+msgstr "Foto"
+
+msgid "Reset filters"
+msgstr "Limpar filtros"
+
+msgid "Run"
+msgstr "Aplicar"
+
+msgid "Select"
+msgstr "Selecionar"
+
+msgid "Select action"
+msgstr "Escolher ação"
+
+msgid "Select action to run"
+msgstr "Escolha uma ação"
+
+msgid "Select currency"
+msgstr "Escolher moeda"
+
+msgid "Select format"
+msgstr "Escolher formato"
+
+msgid "Select record"
+msgstr "Escolher item"
+
+msgid "Select value"
+msgstr "Escolher valor"
+
+msgid "Submit"
+msgstr "Enviar"
+
+msgid "System"
+msgstr "Do sistema"
+
+msgid "This item will be deleted."
+msgstr "Este item será apagado."
+
+msgid "This page yielded into no results."
+msgstr "Nenhum item por aqui ainda."
+
+msgid "To"
+msgstr "Até"
+
+msgid "Toggle dark/light mode"
+msgstr "Modo claro ou escuro"
+
+msgid "Toggle filter"
+msgstr "Mostrar filtros"
+
+msgid "Toggle password visibility"
+msgstr "Mostrar ou esconder senha"
+
+msgid "Toggle sidebar"
+msgstr "Abrir ou fechar menu"
+
+msgid "True"
+msgstr "Sim"
+
+msgid "Type to search"
+msgstr "Buscar"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "You can not create nested object without parent"
+msgstr "Salve o item principal antes de adicionar este."
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Você saiu do painel."

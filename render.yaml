@@ -1,0 +1,44 @@
+# Ambiente de DEMONSTRAÇÃO da loja Loja Demo no Render (plano grátis).
+# Render > New > Blueprint > escolher o repositório `loja-ecommerce-django`. Ele lê este arquivo.
+#
+# Limites do grátis: o site dorme após 15 min sem acesso (o 1º acesso demora
+# ~1 min) e o banco grátis expira em 30 dias. Serve para mostrar, não para vender.
+
+services:
+  - type: web
+    name: lojademo-loja
+    runtime: python
+    plan: free
+    rootDir: loja
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      python manage.py preparar_demo &&
+      gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /saude/
+    autoDeploy: true
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lojademo-db
+          property: connectionString
+      - key: DEMO
+        value: "True"
+      - key: SERVIR_MIDIA
+        value: "True"
+      - key: LOJA_INDEXAVEL
+        value: "False"
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false # o Render pede a senha na hora de criar
+
+databases:
+  - name: lojademo-db
+    plan: free
+    databaseName: lojademo
+    user: lojademo

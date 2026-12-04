@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ titulo }} · Loja Demo</title>
+<meta name="theme-color" content="#FEFCF2">
+<link rel="icon" href="{% static 'marca/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'vitrine/style.css' %}">
+<style>
+  .politica { max-width: 680px; margin: 0 auto; padding: 28px var(--lado) 0; }
+  .politica h1 { font-weight: 300; font-size: 32px; margin-bottom: 18px; }
+  .politica p { margin: 0 0 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="topo"><a class="voltar" href="/" aria-label="Voltar para a loja" style="justify-self:start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>loja</span></a><a class="marca" href="/" aria-label="Loja Demo, página inicial"><img src="{% static 'marca/logo-loja.svg' %}" alt="Loja Demo" width="110" height="18"></a><span></span></header>
+<main class="politica">
+  <p class="trilha"><a href="/">início</a> / {{ titulo|lower }}</p>
+  <h1>{{ titulo }}</h1>
+  {{ texto|linebreaks }}
+</main>
+<footer class="rodape"><p class="rodape-nota">{% if config.identificacao %}{{ config.identificacao }}{% else %}© Loja Demo · Manaus, AM{% endif %}</p></footer>
+</body>
+</html>

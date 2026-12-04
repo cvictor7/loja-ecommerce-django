@@ -1,0 +1,8 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">seu pedido</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>Oi, {{ pedido.nome.split.0 }}! Recebemos seu pedido e as peças estão separadas para você até {{ pedido.reserva_ate|date:"d/m, H:i" }}.</p>
+{% include "pedidos/email/_itens.html" %}
+{% include "pedidos/email/_botao.html" with href=link_pedido texto="Ver e pagar o pedido" %}
+<p style="font-size:13px;color:#6B675C">Dúvidas? Responda este e-mail ou chame no WhatsApp: {{ config.atendimento_texto }}.</p>
+{% endblock %}

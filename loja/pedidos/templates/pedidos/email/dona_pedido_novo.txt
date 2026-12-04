@@ -1,0 +1,11 @@
+Pedido novo {{ pedido.codigo }}
+
+{{ pedido.nome }} · WhatsApp {{ pedido.whatsapp }}{% if pedido.email %} · {{ pedido.email }}{% endif %}
+
+{% include "pedidos/email/_itens.txt" %}
+{% if pedido.rua %}{{ pedido.rua }}, {{ pedido.numero_endereco }} {{ pedido.complemento }} · {{ pedido.bairro }} · {{ pedido.cidade }}/{{ pedido.uf }} · CEP {{ pedido.cep }}
+{% endif %}{% if pedido.mensagem_presente %}Cartão: "{{ pedido.mensagem_presente }}"
+{% endif %}{% if pedido.observacao %}Obs.: {{ pedido.observacao }}
+{% endif %}
+Peças separadas até {{ pedido.reserva_ate|date:"d/m H:i" }}. Aguardando pagamento.
+Painel: {{ link_painel }}

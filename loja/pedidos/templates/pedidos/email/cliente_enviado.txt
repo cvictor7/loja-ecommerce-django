@@ -1,0 +1,5 @@
+{{ pedido.nome.split.0 }}, seu pedido {{ pedido.codigo }} saiu para entrega!
+Entrega: {{ pedido.entrega_nome }}{% if pedido.entrega_prazo %} ({{ pedido.entrega_prazo }}){% endif %}.
+{% if pedido.codigo_rastreio %}Código de rastreio: {{ pedido.codigo_rastreio }}
+{% endif %}
+Acompanhar: {{ link_pedido }}

@@ -1,0 +1,8 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">suas peças estão separadas</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>{{ pedido.nome.split.0 }}, o pagamento do seu pedido ainda não chegou. As peças ficam separadas para você até <strong>{{ pedido.reserva_ate|date:"d/m, H:i" }}</strong>; depois disso, elas voltam para a loja.</p>
+{% include "pedidos/email/_itens.html" %}
+{% include "pedidos/email/_botao.html" with href=link_pedido texto="Pagar agora" %}
+<p style="font-size:13px;color:#6B675C">Teve algum problema para pagar? Responda este e-mail ou chame no WhatsApp.</p>
+{% endblock %}

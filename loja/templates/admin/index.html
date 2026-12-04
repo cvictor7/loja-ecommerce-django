@@ -1,0 +1,96 @@
+{% extends 'admin/base.html' %}
+{% load i18n humanize %}
+
+{% block title %}Início | {{ site_title }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="rh-inicio">
+    <header class="rh-saudacao">
+        <h1>{{ rh_saudacao }}, {{ rh_nome }}</h1>
+        <p>Resumo da loja agora.</p>
+    </header>
+
+    {% if rh_problemas %}
+    <section class="rh-bloco rh-card alerta">
+        <h2>pagamentos para conferir</h2>
+        <ul class="rh-lista">
+            {% for pg in rh_problemas %}
+            <li><a href="{% url 'admin:pedidos_pedido_change' pg.pedido_id %}">{{ pg.pedido.codigo }} · {{ pg.pedido.nome }}</a><span class="meta">{{ pg.problema }}</span></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    <div class="rh-cards">
+        <a class="rh-card{% if rh_aguardando %} alerta{% endif %}" href="{% url 'admin:pedidos_pedido_changelist' %}?status__exact=aguardando">
+            <small>aguardando pagamento</small>
+            <strong>{{ rh_aguardando }}</strong>
+            <span>{% if rh_vencendo %}{{ rh_vencendo }} com reserva vencendo em 3 h{% else %}pedidos com peças separadas{% endif %}</span>
+        </a>
+        <a class="rh-card{% if rh_para_enviar %} alerta{% endif %}" href="{% url 'admin:pedidos_pedido_changelist' %}?status__exact=pago">
+            <small>pagos para enviar</small>
+            <strong>{{ rh_para_enviar }}</strong>
+            <span>separar, embalar e marcar como enviado</span>
+        </a>
+        <a class="rh-card" href="{% url 'admin:pedidos_pedido_changelist' %}">
+            <small>vendas de {{ rh_mes_nome }}</small>
+            <strong>R$ {{ rh_vendas_mes|floatformat:"2g" }}</strong>
+            <span>{{ rh_pedidos_mes }} pedido{{ rh_pedidos_mes|pluralize }} pago{{ rh_pedidos_mes|pluralize }}</span>
+        </a>
+        <a class="rh-card" href="{% url 'admin:catalogo_produto_changelist' %}?visivel__exact=1">
+            <small>no site</small>
+            <strong>{{ rh_visiveis }}</strong>
+            <span>{% if rh_pendencias %}{{ rh_pendencias }} peça{{ rh_pendencias|pluralize }} com algo a completar{% else %}peças visíveis{% endif %}</span>
+        </a>
+    </div>
+
+    <div class="rh-dupla">
+        <section class="rh-bloco">
+            <h2>últimos pedidos</h2>
+            {% if rh_ultimos %}
+            <ul class="rh-lista">
+                {% for p in rh_ultimos %}
+                <li>
+                    <div>
+                        <a href="{% url 'admin:pedidos_pedido_change' p.pk %}">{{ p.codigo }} · {{ p.nome }}</a>
+                        <div class="meta">{{ p.criado_em|naturaltime }} · R$ {{ p.total|floatformat:"2g" }}</div>
+                    </div>
+                    <span class="rh-selo {{ p.status }}">{{ p.get_status_display|lower }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="rh-vazio">Nenhum pedido ainda.</p>
+            {% endif %}
+        </section>
+
+        <section class="rh-bloco">
+            <h2>estoque acabando</h2>
+            {% if rh_estoque_baixo %}
+            <ul class="rh-lista">
+                {% for v in rh_estoque_baixo %}
+                <li>
+                    <a href="{% url 'admin:catalogo_produto_change' v.produto_id %}">{{ v.produto.nome }}{% if v.nome != "Único" %} · {{ v.nome|lower }}{% endif %}</a>
+                    <a class="rh-selo{% if v.estoque == 0 %} cancelado{% endif %}" href="{% url 'admin:catalogo_movimentoestoque_add' %}?variacao={{ v.pk }}">{% if v.estoque == 0 %}esgotado{% else %}{{ v.estoque }} restante{% endif %}</a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="rh-vazio">Tudo com estoque.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <nav class="rh-atalhos" aria-label="Atalhos">
+        <a href="{% url 'admin:catalogo_produto_add' %}">+ nova peça</a>
+        <a href="{% url 'admin:catalogo_movimentoestoque_add' %}">+ entrada de estoque</a>
+        <a href="{% url 'relatorios' %}">relatórios</a>
+        <a href="{% url 'admin:frete_entregalocal_changelist' %}">entregas</a>
+        <a href="/" target="_blank">ver a loja</a>
+    </nav>
+</div>
+{% endblock %}

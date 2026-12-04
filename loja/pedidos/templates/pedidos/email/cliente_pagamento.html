@@ -1,0 +1,7 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">pagamento confirmado</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>Obrigada, {{ pedido.nome.split.0 }}! Seu pagamento foi confirmado. Agora a gente separa e embala com carinho, e avisa quando sair para entrega.</p>
+{% include "pedidos/email/_itens.html" %}
+{% include "pedidos/email/_botao.html" with href=link_pedido texto="Acompanhar o pedido" %}
+{% endblock %}

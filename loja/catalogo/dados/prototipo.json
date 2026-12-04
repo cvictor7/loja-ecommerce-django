@@ -1,0 +1,496 @@
+{
+  "fonte": "prototipo/produtos.js (v2, 13/11/2026)",
+  "aros_exemplo": [
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "produtos": [
+    {
+      "id": "anel-no",
+      "categoria": "aneis",
+      "nome": "Anel nó cravejado",
+      "nome_provisorio": true,
+      "preco": "183.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-no"
+      ],
+      "combina": "brinco-raios",
+      "foto_baixa": false
+    },
+    {
+      "id": "anel-elos",
+      "categoria": "aneis",
+      "nome": "Anel elos",
+      "nome_provisorio": true,
+      "preco": "183.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-elos"
+      ],
+      "combina": "brinco-corrente-perola",
+      "foto_baixa": false
+    },
+    {
+      "id": "anel-laco",
+      "categoria": "aneis",
+      "nome": "Anel laço cravejado",
+      "nome_provisorio": true,
+      "preco": "208.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-laco"
+      ],
+      "combina": "brinco-ondas",
+      "foto_baixa": false
+    },
+    {
+      "id": "anel-perola",
+      "categoria": "aneis",
+      "nome": "Anel pérola",
+      "nome_provisorio": true,
+      "preco": "208.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-perola"
+      ],
+      "combina": "brinco-flor-perola",
+      "foto_baixa": false
+    },
+    {
+      "id": "anel-solitario",
+      "categoria": "aneis",
+      "nome": "Anel solitário",
+      "nome_provisorio": true,
+      "preco": "130.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-solitario"
+      ],
+      "combina": "brinco-flor-folhas",
+      "foto_baixa": false
+    },
+    {
+      "id": "anel-coracao",
+      "categoria": "aneis",
+      "nome": "Anel coração",
+      "nome_provisorio": true,
+      "preco": "95.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "anel-coracao"
+      ],
+      "combina": "brinco-coracao-liso",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-ondas",
+      "categoria": "brincos",
+      "nome": "Brinco ondas",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-ondas"
+      ],
+      "combina": "anel-laco",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-leque",
+      "categoria": "brincos",
+      "nome": "Brinco leque vazado",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-leque"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-relevo",
+      "categoria": "brincos",
+      "nome": "Brinco relevo",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-relevo"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-gota-texturizada",
+      "categoria": "brincos",
+      "nome": "Brinco gota texturizada",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-gota-texturizada",
+        "brinco-gota-texturizada-2"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-flor-folhas",
+      "categoria": "brincos",
+      "nome": "Brinco flor com ponto de luz",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-flor-folhas"
+      ],
+      "combina": "anel-solitario",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-coracao-texturizado",
+      "categoria": "brincos",
+      "nome": "Brinco coração texturizado",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-coracao-texturizado"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-flor-perola",
+      "categoria": "brincos",
+      "nome": "Brinco flor com pérola",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-flor-perola"
+      ],
+      "combina": "anel-perola",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-gota-fosca",
+      "categoria": "brincos",
+      "nome": "Brinco gota fosca",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-gota-fosca"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-raios",
+      "categoria": "brincos",
+      "nome": "Brinco raios cravejado",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-raios"
+      ],
+      "combina": "anel-no",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-gotas-duplas",
+      "categoria": "brincos",
+      "nome": "Brinco gotas duplas",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-gotas-duplas"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-coracao-liso",
+      "categoria": "brincos",
+      "nome": "Brinco coração liso",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-coracao-liso"
+      ],
+      "combina": "anel-coracao",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-corrente-perola",
+      "categoria": "brincos",
+      "nome": "Brinco correntes com pérola",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-corrente-perola"
+      ],
+      "combina": "anel-elos",
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-botao",
+      "categoria": "brincos",
+      "nome": "Brinco botão texturizado",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-botao"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-concha",
+      "categoria": "brincos",
+      "nome": "Brinco coração frisado",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-concha"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-oval-vazado",
+      "categoria": "brincos",
+      "nome": "Brinco oval vazado",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "dourado",
+      "imagens": [
+        "brinco-oval-vazado"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-virginia",
+      "categoria": "brincos",
+      "nome": "Brinco Virgínia",
+      "nome_provisorio": false,
+      "preco": "179.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-virginia"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-asa",
+      "categoria": "brincos",
+      "nome": "Brinco asa cravejado",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-asa"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-onda-vazada",
+      "categoria": "brincos",
+      "nome": "Brinco onda vazada",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-onda-vazada"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-martelado",
+      "categoria": "brincos",
+      "nome": "Brinco martelado",
+      "nome_provisorio": true,
+      "preco": "99.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-martelado"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-perola-halo",
+      "categoria": "brincos",
+      "nome": "Brinco pérola com halo",
+      "nome_provisorio": true,
+      "preco": "109.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-perola-halo"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-gota-prata",
+      "categoria": "brincos",
+      "nome": "Brinco gota",
+      "nome_provisorio": true,
+      "preco": "149.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-gota-prata"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-cuff-quadrado",
+      "categoria": "brincos",
+      "nome": "Ear cuff zircônias quadradas",
+      "nome_provisorio": true,
+      "preco": "139.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-cuff-quadrado"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-arco-organico",
+      "categoria": "brincos",
+      "nome": "Brinco arco orgânico",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-arco-organico"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-flor-zirconias",
+      "categoria": "brincos",
+      "nome": "Brinco flor de zircônias",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-flor-zirconias"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-ponto-de-luz",
+      "categoria": "brincos",
+      "nome": "Brinco ponto de luz",
+      "nome_provisorio": true,
+      "preco": "69.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-ponto-de-luz"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-kit-redondo",
+      "categoria": "brincos",
+      "nome": "Kit 5 pares ponto de luz redondo",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-kit-redondo"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "brinco-kit-quadrado",
+      "categoria": "brincos",
+      "nome": "Kit 5 pares ponto de luz quadrado",
+      "nome_provisorio": true,
+      "preco": "119.90",
+      "acabamento": "prateado",
+      "imagens": [
+        "brinco-kit-quadrado"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "top-tomara-que-caia",
+      "categoria": "roupas",
+      "nome": "Top tomara que caia preto",
+      "nome_provisorio": true,
+      "preco": null,
+      "acabamento": "",
+      "imagens": [
+        "editorial-pb"
+      ],
+      "combina": null,
+      "foto_baixa": false
+    },
+    {
+      "id": "look-preto",
+      "categoria": "roupas",
+      "nome": "Conjunto preto",
+      "nome_provisorio": true,
+      "preco": null,
+      "acabamento": "",
+      "imagens": [
+        "look-preto-2",
+        "look-preto-1",
+        "look-preto-3"
+      ],
+      "combina": null,
+      "foto_baixa": true
+    },
+    {
+      "id": "blusa-renda",
+      "categoria": "roupas",
+      "nome": "Blusa de renda amarela",
+      "nome_provisorio": true,
+      "preco": null,
+      "acabamento": "",
+      "imagens": [
+        "blusa-renda"
+      ],
+      "combina": null,
+      "foto_baixa": true
+    },
+    {
+      "id": "blusa-preta",
+      "categoria": "roupas",
+      "nome": "Blusa preta decote V",
+      "nome_provisorio": true,
+      "preco": null,
+      "acabamento": "",
+      "imagens": [
+        "blusa-preta"
+      ],
+      "combina": null,
+      "foto_baixa": true
+    }
+  ]
+}

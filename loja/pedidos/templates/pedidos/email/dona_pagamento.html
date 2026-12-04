@@ -1,0 +1,8 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">pagamento confirmado</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>{{ pedido.nome }} pagou. Agora é separar, embalar e marcar como enviado.</p>
+{% include "pedidos/email/_itens.html" %}
+<p style="font-size:14px">Entrega: {{ pedido.entrega_nome }}{% if pedido.rua %} · {{ pedido.bairro }}, {{ pedido.cidade }}/{{ pedido.uf }}{% endif %}</p>
+{% include "pedidos/email/_botao.html" with href=link_painel texto="Abrir no painel" %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{{ pedido.nome.split.0 }}, o pagamento do pedido {{ pedido.codigo }} ainda não chegou.
+As peças ficam separadas até {{ pedido.reserva_ate|date:"d/m, H:i" }}; depois disso, voltam para a loja.
+
+{% include "pedidos/email/_itens.txt" %}
+Pagar: {{ link_pedido }}
+
+Teve algum problema? Responda este e-mail ou chame no WhatsApp.

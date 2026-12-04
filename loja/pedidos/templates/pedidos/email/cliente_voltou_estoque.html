@@ -1,0 +1,8 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">chegou de novo</p>
+<p style="margin:0;font-size:22px;font-weight:300">{{ produto.nome }}</p>
+{% if imagem %}<p style="margin:18px 0"><img src="{{ imagem }}" alt="{{ produto.nome }}" width="240" style="max-width:100%;height:auto;display:block"></p>{% endif %}
+<p>A peça que você pediu para avisar está disponível de novo, por R$ {{ produto.preco|floatformat:"2g" }}. Corre, porque o estoque é pequeno.</p>
+{% include "pedidos/email/_botao.html" with href=link texto="Ver a peça" %}
+<p style="font-size:12px;color:#6B675C">Você recebeu este aviso porque pediu no site. É um aviso único.</p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{
+  "name": "Loja Demo",
+  "short_name": "Loja Demo",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#FEFCF2",
+  "background_color": "#FEFCF2",
+  "display": "standalone"
+}

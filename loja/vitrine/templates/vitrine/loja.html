@@ -1,0 +1,74 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ seo.titulo }}</title>
+<meta name="description" content="{{ seo.descricao }}">
+<link rel="canonical" href="{{ seo.canonical }}">
+{% if not indexavel %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="#FEFCF2">
+<link rel="icon" href="{% static 'marca/favicon.ico' %}" sizes="48x48">
+<link rel="icon" href="{% static 'marca/favicon.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'marca/apple-touch-icon.png' %}">
+<meta property="og:type" content="{{ seo.og_tipo }}">
+<meta property="og:site_name" content="Loja Demo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ seo.titulo }}">
+<meta property="og:description" content="{{ seo.descricao }}">
+<meta property="og:url" content="{{ seo.canonical }}">
+<meta property="og:image" content="{{ seo.imagem }}">
+{% if seo.produto and seo.produto.preco is not None %}<meta property="product:price:amount" content="{{ seo.produto.preco|stringformat:'.2f' }}">
+<meta property="product:price:currency" content="BRL">
+<meta property="product:availability" content="{% if seo.produto.disp %}in stock{% else %}out of stock{% endif %}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+{% if seo.json_ld %}<script type="application/ld+json">{{ seo.json_ld }}</script>{% endif %}
+<link rel="preload" href="{% static 'marca/fonts/jost-latin-300-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'vitrine/style.css' %}">
+</head>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <button class="ic menu-btn" id="abrirMenu" aria-label="Abrir menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h12"/></svg>
+  </button>
+  <nav class="nav-desk" aria-label="Categorias" id="navDesk">{% for c in categorias %}<a href="/c/{{ c.slug }}">{{ c.nome }}</a>{% endfor %}</nav>
+  <a class="marca" href="/" aria-label="Loja Demo, página inicial"><img src="{% static 'marca/logo-loja.svg' %}" alt="Loja Demo" width="110" height="18"></a>
+  <div class="topo-acoes">
+    <a class="ic" id="topoIg" target="_blank" rel="noopener" aria-label="Instagram da Loja Demo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg>
+    </a>
+    <a class="ic" id="topoWa" target="_blank" rel="noopener" aria-label="WhatsApp da Loja Demo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.6c.3 2.9 2.2 5 5.2 5.9l1.1-1.3-1.7-1-.8.7c-.9-.4-1.7-1.2-2.1-2.2l.7-.8-.9-1.8z"/></svg>
+    </a>
+    <a class="ic sacola-btn" href="/sacola" aria-label="Sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l-1 12H6z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+      <span class="conta" id="contaSacola" hidden>0</span>
+    </a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">{% include "vitrine/_conteudo.html" %}</main>
+
+<footer class="rodape">
+  <p class="marca marca-rodape"><img src="{% static 'marca/logo-loja-claro.svg' %}" alt="Loja Demo" width="130" height="22"></p>
+  <p class="rodape-bio" id="rodapeBio"></p>
+  <p class="rodape-hora"><span id="statusAtend"></span></p>
+  <nav class="rodape-links" aria-label="Rodapé" id="rodapeLinks"></nav>
+  <p class="rodape-links rodape-politicas">{% if dados.config.trocas %}<a href="/trocas">trocas e devoluções</a>{% endif %}{% if dados.config.temPrivacidade %}<a href="/privacidade">privacidade</a>{% endif %}</p>
+  <p class="rodape-nota">{% if dados.config.identificacao %}{{ dados.config.identificacao }}{% else %}© Loja Demo · Manaus, AM{% endif %}</p>
+</footer>
+
+<div class="folha-fundo" id="folhaFundo" hidden></div>
+<section class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folhaTitulo" hidden>
+  <header class="folha-topo"><h2 id="folhaTitulo"></h2><button class="ic" id="fecharFolha" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+  <div class="folha-corpo" id="folhaCorpo"></div>
+</section>
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+{{ dados|json_script:"dados-loja" }}
+<script src="{% static 'vitrine/medicao.js' %}"></script>
+<script src="{% static 'vitrine/loja.js' %}"></script>
+</body>
+</html>

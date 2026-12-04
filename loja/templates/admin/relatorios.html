@@ -1,0 +1,77 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Relatórios | {{ site_title }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="rh-inicio rh-rel">
+    <header class="rh-saudacao rh-rel-topo">
+        <div>
+            <h1>Relatórios</h1>
+            <p>Vendas pagas, enviadas ou entregues · {{ periodo_nome }}.</p>
+        </div>
+        <nav class="rh-atalhos" aria-label="Período">
+            {% for k, nome in periodos %}<a href="?periodo={{ k }}"{% if k == periodo %} class="ativo" aria-current="true"{% endif %}>{{ nome }}</a>{% endfor %}
+            <a href="{% url 'relatorios_csv' %}?periodo={{ periodo }}">baixar planilha</a>
+        </nav>
+    </header>
+
+    <div class="rh-cards">
+        <div class="rh-card"><small>faturamento</small><strong>{{ faturamento }}</strong><span>{{ pedidos_pagos }} pedido{{ pedidos_pagos|pluralize }} pago{{ pedidos_pagos|pluralize }}</span></div>
+        <div class="rh-card"><small>ticket médio</small><strong>{{ ticket }}</strong><span>valor médio por pedido pago</span></div>
+        <div class="rh-card"><small>pedidos pagos</small><strong>{{ conversao }}</strong><span>de {{ fechados }} pedido{{ fechados|pluralize }} fechado{{ fechados|pluralize }} no site</span></div>
+        <div class="rh-card"><small>descontos dados</small><strong>{{ descontos }}</strong><span>em cupons</span></div>
+    </div>
+
+    <section class="rh-bloco">
+        <h2>faturamento por mês, em reais · últimos 12 meses</h2>
+        <div class="rh-grafico" role="img" aria-label="Faturamento por mês nos últimos 12 meses. Valores na tabela abaixo.">
+            <div class="rh-eixo" aria-hidden="true">{% for v in eixo %}<span>{{ v }}</span>{% endfor %}</div>
+            <div class="rh-barras">
+                {% for m in meses %}
+                <div class="rh-col" tabindex="0" title="{{ m.rotulo }}: {{ m.total_fmt }} · {{ m.n }} pedido{{ m.n|pluralize }}">
+                    <div class="rh-dica" role="tooltip"><strong>{{ m.rotulo }}</strong><br>{{ m.total_fmt }}<br>{{ m.n }} pedido{{ m.n|pluralize }}</div>
+                    <div class="rh-trilho"><div class="rh-barra" style="height: {{ m.altura }}%"></div></div>
+                    <span class="rh-rot">{{ m.mes }}<span class="rh-ano">/{{ m.ano }}</span></span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <details class="rh-tabela">
+            <summary>ver em tabela</summary>
+            <table><thead><tr><th>mês</th><th>pedidos</th><th>faturamento</th></tr></thead>
+            <tbody>{% for m in meses %}<tr><td>{{ m.rotulo }}</td><td>{{ m.n }}</td><td>{{ m.total_fmt }}</td></tr>{% endfor %}</tbody></table>
+        </details>
+    </section>
+
+    <div class="rh-dupla">
+        <section class="rh-bloco">
+            <h2>de onde vieram as vendas</h2>
+            {% if origens %}
+            <table class="rh-t"><thead><tr><th>origem</th><th>mídia</th><th>pedidos</th><th>faturamento</th></tr></thead>
+            <tbody>{% for o in origens %}<tr><td>{{ o.origem }}</td><td>{{ o.midia|default:"—" }}</td><td>{{ o.n }}</td><td>{{ o.total_fmt }}</td></tr>{% endfor %}</tbody></table>
+            {% else %}<p class="rh-vazio">Sem vendas no período.</p>{% endif %}
+            <p class="rh-nota">Use links com UTM na bio, nos stories e nos anúncios (ex.: <code>?utm_source=instagram&amp;utm_medium=story</code>).</p>
+        </section>
+
+        <section class="rh-bloco">
+            <h2>peças mais vendidas</h2>
+            {% if pecas %}
+            <table class="rh-t"><thead><tr><th>peça</th><th>unid.</th><th>vendido</th></tr></thead>
+            <tbody>{% for p in pecas %}<tr><td>{{ p.produto_nome }}</td><td>{{ p.qtd }}</td><td>{{ p.total_fmt }}</td></tr>{% endfor %}</tbody></table>
+            {% else %}<p class="rh-vazio">Sem vendas no período.</p>{% endif %}
+        </section>
+    </div>
+
+    {% if cupons %}
+    <section class="rh-bloco">
+        <h2>cupons usados</h2>
+        <table class="rh-t"><thead><tr><th>cupom</th><th>pedidos</th><th>desconto dado</th><th>vendido com ele</th></tr></thead>
+        <tbody>{% for c in cupons %}<tr><td>{{ c.codigo }}</td><td>{{ c.n }}</td><td>{{ c.desconto }}</td><td>{{ c.vendido }}</td></tr>{% endfor %}</tbody></table>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

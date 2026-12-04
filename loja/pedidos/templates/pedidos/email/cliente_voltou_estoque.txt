@@ -1,0 +1,4 @@
+Chegou de novo: {{ produto.nome }}, por R$ {{ produto.preco|floatformat:"2g" }}.
+Ver a peça: {{ link }}
+
+Você recebeu este aviso porque pediu no site. É um aviso único.

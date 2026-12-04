@@ -1,0 +1,4 @@
+{% for i in pedido.itens.all %}- {{ i.quantidade }}x {{ i.produto_nome }}{% if i.variacao_nome != "Único" %} ({{ i.variacao_nome|lower }}){% endif %}: R$ {{ i.total|floatformat:"2g" }}
+{% endfor %}Entrega ({{ pedido.entrega_nome }}): {% if pedido.entrega_a_combinar %}a combinar{% elif pedido.frete %}R$ {{ pedido.frete|floatformat:"2g" }}{% else %}grátis{% endif %}
+{% if pedido.desconto %}Desconto: - R$ {{ pedido.desconto|floatformat:"2g" }}
+{% endif %}Total: R$ {{ pedido.total|floatformat:"2g" }}

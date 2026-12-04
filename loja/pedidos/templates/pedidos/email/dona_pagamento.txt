@@ -1,0 +1,7 @@
+Pagamento confirmado: {{ pedido.codigo }}
+
+{{ pedido.nome }} pagou. Agora é separar, embalar e marcar como enviado.
+
+{% include "pedidos/email/_itens.txt" %}
+Entrega: {{ pedido.entrega_nome }}
+Painel: {{ link_painel }}

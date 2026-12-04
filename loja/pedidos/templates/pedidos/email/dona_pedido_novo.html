@@ -1,0 +1,11 @@
+{% extends "pedidos/email/_base.html" %}{% block corpo %}
+<p style="margin:0 0 6px;font-size:13px;color:#6B675C;letter-spacing:.1em">pedido novo</p>
+<p style="margin:0;font-size:24px;font-weight:300;letter-spacing:.08em">{{ pedido.codigo }}</p>
+<p>{{ pedido.nome }} · WhatsApp {{ pedido.whatsapp }}{% if pedido.email %} · {{ pedido.email }}{% endif %}</p>
+{% include "pedidos/email/_itens.html" %}
+{% if pedido.rua %}<p style="font-size:14px">{{ pedido.rua }}, {{ pedido.numero_endereco }} {{ pedido.complemento }}<br>{{ pedido.bairro }} · {{ pedido.cidade }}/{{ pedido.uf }} · CEP {{ pedido.cep }}</p>{% endif %}
+{% if pedido.mensagem_presente %}<p style="font-size:14px">Cartão: “{{ pedido.mensagem_presente }}”</p>{% endif %}
+{% if pedido.observacao %}<p style="font-size:14px">Obs.: {{ pedido.observacao }}</p>{% endif %}
+<p style="font-size:14px">Peças separadas até {{ pedido.reserva_ate|date:"d/m H:i" }}. Aguardando pagamento.</p>
+{% include "pedidos/email/_botao.html" with href=link_painel texto="Abrir no painel" %}
+{% endblock %}
